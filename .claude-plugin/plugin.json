@@ -1,0 +1,23 @@
+{
+  "name": "gadway-youtube-agent",
+  "description": "Gadway Tech edition: eleven Claude skills that run a YouTube channel, with channel profiles for Absurdly Real TV, GeoStory, Then They Meet and The Case File. Scripts off 21 hook formulas with a scored hook, title and thumbnail linted as one pairing, an edit decision list, a retention reader, a Shorts cutter, chapters, search, comments, the weekly plan, a channel audit, and a virality engine that ranks by outlier multiple rather than channel size. Adapted from Jake Schincariol's youtube-agent-skill (MIT).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Gadway Tech",
+    "url": "https://github.com/Vibrano2"
+  },
+  "homepage": "https://github.com/Vibrano2/gadway-youtube-agent-skill",
+  "repository": "https://github.com/Vibrano2/gadway-youtube-agent-skill",
+  "license": "MIT",
+  "keywords": [
+    "youtube",
+    "shorts",
+    "retention",
+    "thumbnails",
+    "titles",
+    "content",
+    "video",
+    "seo",
+    "gadway-tech"
+  ]
+}

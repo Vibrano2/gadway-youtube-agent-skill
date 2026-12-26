@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "gadway-youtube-agent-skill",
+  "description": "The Gadway Tech YouTube agent skill pack for Claude, adapted from Jake Schincariol's youtube-agent-skill (MIT)",
+  "owner": {
+    "name": "Gadway Tech",
+    "url": "https://github.com/Vibrano2"
+  },
+  "plugins": [
+    {
+      "name": "gadway-youtube-agent",
+      "description": "Eleven Claude skills that run a YouTube channel, with Gadway channel profiles, a scored hook panel, a title and thumbnail linter, an edit decision list, a retention reader and a virality engine.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/Vibrano2/gadway-youtube-agent-skill"
+    }
+  ]
+}
