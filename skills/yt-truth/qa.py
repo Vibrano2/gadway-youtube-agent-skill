@@ -32,13 +32,17 @@ def main():
     text = pathlib.Path(a.script).read_text(encoding="utf-8")
     fails, warns = [], []
 
-    # Spoken words: lines that are not headings, tables, or bracketed directions.
+    # Spoken words: the Script section when the file has one, else every line
+    # that is not a heading, table, or bracketed direction.
+    section = re.search(r"^#{1,3}\s+script\b[^\n]*\n(.*?)(?=^#{1,3}\s|\Z)",
+                        text, re.I | re.M | re.S)
+    body = section.group(1) if section else text
     spoken = []
-    for line in text.splitlines():
+    for line in body.splitlines():
         s = line.strip()
         if not s or s.startswith(("#", "|", ">", "```")):
             continue
-        if re.match(r"^(title|thumbnail|sources?|ledger|channel|status)\s*:", s, re.I):
+        if re.match(r"^(title|thumbnail|sources?|ledger|channel( profile)?|status)\s*:", s, re.I):
             continue
         spoken.append(re.sub(r"\[[^\]]*\]", "", s))
     words = len(re.findall(r"[A-Za-z0-9']+", " ".join(spoken)))
@@ -73,6 +77,19 @@ def main():
                 if len(cells) >= 6 and cells[5].lower() not in ("ship",):
                     fails.append(f"ledger verdict not ship: {cells[0][:50]} -> {cells[5]}")
             print(f"claim ledger rows: {len(data)}")
+    elif re.search(r"^#{1,3}\s+claim ledger\b", text, re.I | re.M):
+        rows = [l for l in text.splitlines() if l.strip().startswith("|")]
+        data = [r for r in rows if not re.match(r"^\|[\s|:-]+\|$", r.strip())
+                and "claim" not in r.lower().split("|")[1]]
+        if not data:
+            fails.append("embedded claim ledger has no claim rows")
+        for r in data:
+            cells = [c.strip() for c in r.strip().strip("|").split("|")]
+            if len(cells) < 6 or not cells[2] or not cells[3]:
+                fails.append(f"ledger row missing two sources: {cells[0][:50]}")
+            if len(cells) >= 6 and cells[5].lower() not in ("ship",):
+                fails.append(f"ledger verdict not ship: {cells[0][:50]} -> {cells[5]}")
+        print(f"claim ledger rows (embedded): {len(data)}")
     else:
         fails.append("no claim ledger supplied (--ledger). Truth gate cannot pass.")
 

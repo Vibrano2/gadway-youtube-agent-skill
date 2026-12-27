@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.0.1 (2026-12-27)
+- Absurdly Real example fixed: full script inside the 70-85 word profile, complete thumbnail line.
+- qa.py counts only the Script section when a package file has one, and accepts an embedded claim ledger.
+- CI now runs qa.py on the Absurdly Real example and requires PASS.
+
 ## v2.0.0 (2026-12-27)
 - Installer fix: `install.sh`, profiles land where routing resolves, backups, voice.md preserved.
 - The Bible Story TV profile added (6 profiles total), routing updated in every skill.

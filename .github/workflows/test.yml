@@ -23,6 +23,7 @@ jobs:
           PY
           python3 skills/yt-truth/qa.py /tmp/qa/script.md --channel absurdly-real-tv --ledger /tmp/qa/ledger.md --require-package
           if python3 skills/yt-truth/qa.py /tmp/qa/bad.md --channel absurdly-real-tv; then echo "qa should have failed"; exit 1; fi
+          python3 skills/yt-truth/qa.py examples/absurdly-real-tv.md --channel absurdly-real-tv --require-package
       - name: Frontmatter, routing and profile links
         run: |
           python3 - <<'PY'

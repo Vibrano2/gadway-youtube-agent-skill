@@ -3,10 +3,10 @@
 Channel profile: `absurdly-real-tv`. This is a worked example of the format, not a published video. No performance data is claimed.
 
 Title: The President Attacked by a Rabbit
-Thumbnail: THE PRESIDENT ATTACKED BY A 
+Thumbnail: A RABBIT ATTACKED HIM
 
-## Script excerpt
-A president, a lake, and a rabbit that would not back down. In 1979 Jimmy Carter was fishing in Georgia when a swamp rabbit swam straight at his boat. His staff splashed water to turn it away. The press called it a killer rabbit. Carter later said it was just a rabbit. The strange part is documented. The killer part was invented by headlines.
+## Script
+A president, a lake, and a rabbit that would not back down. In 1979 Jimmy Carter was fishing in Georgia when a swamp rabbit swam straight at his boat. His staff splashed water to turn it away. The press called it a killer rabbit. Carter later said it was just a rabbit. The strange part is documented. The killer part was invented by headlines. That is why the story still gets told nearly fifty years later today.
 
 ## Claim ledger (example)
 | claim | script line | source 1 | source 2 | status | verdict |
