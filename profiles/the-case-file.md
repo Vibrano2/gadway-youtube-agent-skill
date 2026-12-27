@@ -17,3 +17,8 @@ Planned true-crime channel. Cinematic documentary style.
 - Every case sourced. Disputed claims flagged in the script and the description.
 - AI-generated illustration is disclosed and never passed off as photography.
 - Never invent evidence, quotes, amounts or outcomes.
+
+## Truth gate (2026-12-27 rule)
+- At least two reliable sources per case, recorded in the claim ledger (`/yt-truth`) before production.
+- Documented fact is separated from disputed claims and said in the script. Victims are never given a fake voice.
+- Never exaggerate amounts or outcomes for the hook. If a detail cannot be verified, drop it.

@@ -15,3 +15,8 @@ Speculative evolution, long-form. Not Shorts.
 ## Packaging
 - Title states the meeting and the stakes. Thumbnail shows the pairing. Title and thumbnail must not repeat each other.
 - Chapters mark the split, the divergence, the meeting, and the real-science section.
+
+## Truth gate (2026-12-27 rule)
+- At least two reliable sources for the real-science anchor, recorded in the claim ledger (`/yt-truth`).
+- Speculation is labelled as speculation in the script, on screen and in the description, anchored to documented science at every step.
+- Never exaggerate an outcome for the hook. Unverifiable science claims are dropped, not softened.

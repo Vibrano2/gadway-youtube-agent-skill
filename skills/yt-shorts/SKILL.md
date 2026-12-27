@@ -12,13 +12,16 @@ description: >-
 
 This is the Gadway Tech edition. Before doing anything else, pick the channel profile and follow it. Profile rules override the generic defaults in this skill.
 
-- Absurdly Real TV: `../../profiles/absurdly-real-tv.md`
-- GeoStory: `../../profiles/geostory.md`
-- Then They Meet: `../../profiles/then-they-meet.md`
-- The Case File: `../../profiles/the-case-file.md`
-- Always also apply: `../../profiles/cross-channel.md`
+Profile location: in this repo the profiles live at `../../profiles/` relative to this file. After `install.sh`, they live at `../gadway-yt-profiles/` next to the installed skills. Use whichever path exists.
 
-If the channel is not named, ask which one, or infer it from the topic and say which profile you picked. Nothing auto-publishes, no number or claim is ever invented, and reporting stays concise and results-first.
+- Absurdly Real TV: `absurdly-real-tv.md`
+- GeoStory: `geostory.md`
+- Then They Meet: `then-they-meet.md`
+- The Case File: `the-case-file.md`
+- The Bible Story TV: `the-bible-story-tv.md`
+- Always also apply: `cross-channel.md`
+
+If the channel is not named, ask which one, or infer it from the topic and say which profile you picked. Nothing auto-publishes, no number or claim is ever invented, the truth gate in `/yt-truth` must pass before render or upload, and reporting stays concise and results-first.
 
 
 A Short cut out of a long video is not a clip of the best moment. It is a moment that **survives

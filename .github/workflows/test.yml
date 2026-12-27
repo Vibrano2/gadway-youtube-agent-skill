@@ -1,0 +1,57 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile all tools
+        run: python3 -m py_compile skills/*/*.py
+      - name: Smoke tests
+        run: |
+          python3 skills/yt-script/hookscore.py --hook "He jumped from a plane with the money and vanished"
+          python3 skills/yt-package/title.py --title "The Man Who Vanished" --thumb "HE VANISHED" || true
+          mkdir -p /tmp/qa
+          python3 - <<'PY'
+          words = " ".join(["documented"]*75)
+          open("/tmp/qa/script.md","w").write("Title: Example\nThumbnail: EXAMPLE\n\n"+words+"\n")
+          open("/tmp/qa/ledger.md","w").write("| claim | script line | source 1 | source 2 | status | verdict |\n| --- | --- | --- | --- | --- | --- |\n| x | y | Source A | Source B | documented | ship |\n")
+          open("/tmp/qa/bad.md","w").write("too short\n")
+          PY
+          python3 skills/yt-truth/qa.py /tmp/qa/script.md --channel absurdly-real-tv --ledger /tmp/qa/ledger.md --require-package
+          if python3 skills/yt-truth/qa.py /tmp/qa/bad.md --channel absurdly-real-tv; then echo "qa should have failed"; exit 1; fi
+      - name: Frontmatter, routing and profile links
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          root = pathlib.Path(".")
+          profiles = {p.name for p in (root/"profiles").glob("*.md")}
+          assert len(profiles) == 6, profiles
+          skills = sorted((root/"skills").glob("yt-*/SKILL.md"))
+          assert len(skills) == 12, len(skills)
+          for s in skills:
+              t = s.read_text()
+              assert t.startswith("---") and "name: yt-" in t, s
+              for p in profiles:
+                  assert p in t, (s, p)
+              assert "../../profiles/" in t and "../gadway-yt-profiles/" in t, s
+          print("12 skills, 6 profiles, routing OK")
+          PY
+      - name: Temp install test
+        run: |
+          export HOME=/tmp/fakehome; mkdir -p "$HOME/.claude/youtube"
+          echo "keep me" > "$HOME/.claude/youtube/voice.md"
+          ./install.sh /tmp/fakehome/skills
+          ./install.sh /tmp/fakehome/skills
+          test "$(ls -d /tmp/fakehome/skills/yt-* | wc -l)" = 12
+          test -f /tmp/fakehome/skills/gadway-yt-profiles/the-bible-story-tv.md
+          grep -q "keep me" "$HOME/.claude/youtube/voice.md"
+          echo "install OK, voice.md preserved"
+      - name: No em dashes, no personal data
+        run: |
+          if grep -rn $'\xe2\x80\x94' --include='*.md' .; then echo "em dash found"; exit 1; fi
+          if grep -rniE 'gmail|/home/hatch|gho_|ghp_' --include='*.md' --include='*.py' --include='*.sh' --include='*.json' .; then echo "personal data found"; exit 1; fi
+          echo "clean"

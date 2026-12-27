@@ -12,13 +12,16 @@ description: >-
 
 This is the Gadway Tech edition. Before doing anything else, pick the channel profile and follow it. Profile rules override the generic defaults in this skill.
 
-- Absurdly Real TV: `../../profiles/absurdly-real-tv.md`
-- GeoStory: `../../profiles/geostory.md`
-- Then They Meet: `../../profiles/then-they-meet.md`
-- The Case File: `../../profiles/the-case-file.md`
-- Always also apply: `../../profiles/cross-channel.md`
+Profile location: in this repo the profiles live at `../../profiles/` relative to this file. After `install.sh`, they live at `../gadway-yt-profiles/` next to the installed skills. Use whichever path exists.
 
-If the channel is not named, ask which one, or infer it from the topic and say which profile you picked. Nothing auto-publishes, no number or claim is ever invented, and reporting stays concise and results-first.
+- Absurdly Real TV: `absurdly-real-tv.md`
+- GeoStory: `geostory.md`
+- Then They Meet: `then-they-meet.md`
+- The Case File: `the-case-file.md`
+- The Bible Story TV: `the-bible-story-tv.md`
+- Always also apply: `cross-channel.md`
+
+If the channel is not named, ask which one, or infer it from the topic and say which profile you picked. Nothing auto-publishes, no number or claim is ever invented, the truth gate in `/yt-truth` must pass before render or upload, and reporting stays concise and results-first.
 
 
 An audit that lists twenty problems is a way of avoiding the one that matters. This ends in ONE fix.
@@ -54,6 +57,10 @@ An audit that lists twenty problems is a way of avoiding the one that matters. T
 - What NOT to do yet, and why.
 
 Never open an audit with praise you do not mean, and never end one with a list of twenty things.
+
+## Gadway data log
+
+Audit from the data log (`templates/data-log.csv`), not from memory: date, channel, title, hook score, views, CTR, retention, channel median, median multiple, decision. Real numbers only, unavailable stays blank, never invented. After 10 videos on a channel, judge against that channel's own median: keep, change one variable, or kill the format. Say which, with the numbers.
 
 ## The gate
 

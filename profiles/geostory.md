@@ -17,3 +17,8 @@ Geopolitics and world-history map shorts.
 ## Posting
 - Daily 19:00 Europe/Berlin via Buffer, shared queue with Absurdly Real TV, with a distinct thumbnail style so the two series never blur.
 - Nothing auto-publishes from these skills.
+
+## Truth gate (2026-12-27 rule)
+- At least two reliable sources per video, recorded in the claim ledger (`/yt-truth`) before production.
+- Documented fact is separated from disputed claims and said in the script. On disputes, state each side's claim neutrally, both sides, neither presented as settled fact.
+- Never exaggerate a number or outcome for the hook. If a claim cannot be verified, drop it.

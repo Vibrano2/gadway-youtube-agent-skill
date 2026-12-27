@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "gadway-youtube-agent",
-      "description": "Eleven Claude skills that run a YouTube channel, with Gadway channel profiles, a scored hook panel, a title and thumbnail linter, an edit decision list, a retention reader and a virality engine.",
+      "description": "Twelve Claude skills that run a YouTube channel, with Gadway channel profiles, a scored hook panel, a title and thumbnail linter, an edit decision list, a retention reader and a virality engine.",
       "source": "./",
       "category": "productivity",
       "homepage": "https://github.com/Vibrano2/gadway-youtube-agent-skill"

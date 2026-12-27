@@ -1,13 +1,13 @@
 # Gadway YouTube Agent Skill
 
 ![Gadway Tech](https://img.shields.io/badge/Gadway%20Tech-YouTube%20Agent%20Skill-0B1F3A)
-![Skills](https://img.shields.io/badge/skills-11-0B1F3A)
-![Tools](https://img.shields.io/badge/python%20tools-6-0B1F3A)
+![Skills](https://img.shields.io/badge/skills-12-0B1F3A)
+![Tools](https://img.shields.io/badge/python%20tools-7-0B1F3A)
 ![License](https://img.shields.io/badge/license-MIT-0B1F3A)
 
-Eleven Claude skills that run a YouTube channel, adapted for Gadway Tech and its channels. Free, MIT, no signup, no API key, nothing to connect.
+Twelve Claude skills that run a YouTube channel, adapted for Gadway Tech and its channels. Free, MIT, no signup, no API key, nothing to connect.
 
-**Credit first:** this is a Gadway Tech adaptation of [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) by [Jake Schincariol](https://opusjake.ai), used under the MIT licence. The eleven skills and six Python tools originate there. What Gadway Tech added is the channel system below: profiles, routing, and rules wired into every skill. See [ADAPTATION.md](ADAPTATION.md) for exactly what changed.
+**Credit first:** this is a Gadway Tech adaptation of [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) by [Jake Schincariol](https://opusjake.ai), used under the MIT licence. The original eleven skills and six Python tools originate there. Gadway added the twelfth skill, the seventh tool, and the channel system. What Gadway Tech added is the channel system below: profiles, routing, and rules wired into every skill. See [ADAPTATION.md](ADAPTATION.md) for exactly what changed.
 
 **Nothing gets published until you do it.** These skills write, score and package. You upload.
 
@@ -21,6 +21,7 @@ Every skill starts by picking a channel profile. Profile rules override generic 
 | [geostory.md](profiles/geostory.md) | GeoStory | 9:16 geopolitics map shorts, neutral on disputes, no captions or music bed |
 | [then-they-meet.md](profiles/then-they-meet.md) | Then They Meet | Long-form speculative evolution, real-science anchor, speculation labelled |
 | [the-case-file.md](profiles/the-case-file.md) | The Case File | Cinematic documentary true crime, heists and escapes, CASE #001 thumbnails |
+| [the-bible-story-tv.md](profiles/the-bible-story-tv.md) | The Bible Story TV | Long-form dialogue Bible stories, scripture reference, KJV/WEB only |
 | [cross-channel.md](profiles/cross-channel.md) | All channels | Nothing auto-publishes, never fake data, cost first, results-first reporting |
 
 ## Install
@@ -33,13 +34,16 @@ https://github.com/Vibrano2/gadway-youtube-agent-skill
 Install this skill, then confirm /yt-script works.
 ```
 
-Or do it yourself, in Claude Code:
+Or do it yourself:
 
 ```bash
 git clone https://github.com/Vibrano2/gadway-youtube-agent-skill.git
-cp -r gadway-youtube-agent-skill/skills/yt-* ~/.claude/skills/
-cp -r gadway-youtube-agent-skill/profiles ~/.claude/youtube/profiles
+cd gadway-youtube-agent-skill
+./install.sh            # installs to ~/.claude/skills, backs up replaced yt-* skills
+./install.sh ~/workspace/custom-skills   # or any skills directory
 ```
+
+The installer puts profiles in `gadway-yt-profiles/` next to the skills, where routing resolves, and never overwrites an existing `~/.claude/youtube/voice.md`.
 
 Or as a plugin:
 
@@ -48,11 +52,11 @@ Or as a plugin:
 /plugin install gadway-youtube-agent
 ```
 
-Project-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the six Python tools, which is most of the point of `/yt-script`, `/yt-retention` and `/yt-edit`, but the rest works.
+Project-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the seven Python tools, which is most of the point of `/yt-script`, `/yt-retention` and `/yt-edit`, but the rest works.
 
 Then spend ten minutes on [`templates/voice.md`](templates/voice.md). Copy it to `~/.claude/youtube/voice.md` and fill in one section per channel. Every skill reads that file plus the channel profile.
 
-## The eleven
+## The twelve
 
 | command | what it does |
 | --- | --- |
@@ -66,9 +70,10 @@ Then spend ten minutes on [`templates/voice.md`](templates/voice.md). Copy it to
 | `/yt-shorts` | The Shorts already inside a long video, with a new first line written for each. |
 | `/yt-seo` | The description, the tags that are worth having, and the three queries this should win. |
 | `/yt-chapters` | Chapters from a transcript, validated against YouTube's own rules so they render. |
+| `/yt-truth` | The truth gate: claim ledger, two reliable sources, documented versus disputed versus legend versus speculation, ship, rewrite or drop. Must pass before render or upload. |
 | `/yt-audit` | The whole channel, ending in ONE fix rather than twenty. |
 
-## The six tools
+## The seven tools
 
 Every one of these runs on a clean Python 3 with no dependencies. They are the reason the skills are not just prompts.
 
@@ -79,6 +84,7 @@ python3 skills/yt-edit/deadair.py transcript.srt               # edit decision l
 python3 skills/yt-chapters/chapters.py transcript.srt          # validated chapters
 python3 skills/yt-retention/retention.py retention.csv         # where they left, and why
 python3 skills/yt-viral/swipe.py collected.json --min 2.0      # outliers by own-channel multiple
+python3 skills/yt-truth/qa.py script.md --channel absurdly-real-tv --ledger claim-ledger.md  # Gadway QA gate
 ```
 
 ## The fine print
@@ -98,3 +104,7 @@ python3 skills/yt-viral/swipe.py collected.json --min 2.0      # outliers by own
 ## Licence
 
 MIT. Use it, change it, ship it. Original copyright Jake Schincariol, Gadway adaptation copyright Gadway Tech. See [LICENSE](LICENSE).
+
+## Truth gate, QA and data log (v2)
+
+Every Gadway video passes `/yt-truth` before render or upload: claim ledger from [`templates/claim-ledger.md`](templates/claim-ledger.md), two reliable sources, documented fact separated from legend, disputed claims and speculation in the script itself, unverifiable claims dropped. [`templates/posting-qa-checklist.md`](templates/posting-qa-checklist.md) covers stills approval, thumbnails one by one, master and 720 copies, audio levels, Buffer states and the manual pinned comment. Performance goes in [`templates/data-log.csv`](templates/data-log.csv) with real numbers only. Worked examples per channel live in [`examples/`](examples/).

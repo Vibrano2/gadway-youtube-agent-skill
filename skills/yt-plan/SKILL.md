@@ -13,13 +13,16 @@ description: >-
 
 This is the Gadway Tech edition. Before doing anything else, pick the channel profile and follow it. Profile rules override the generic defaults in this skill.
 
-- Absurdly Real TV: `../../profiles/absurdly-real-tv.md`
-- GeoStory: `../../profiles/geostory.md`
-- Then They Meet: `../../profiles/then-they-meet.md`
-- The Case File: `../../profiles/the-case-file.md`
-- Always also apply: `../../profiles/cross-channel.md`
+Profile location: in this repo the profiles live at `../../profiles/` relative to this file. After `install.sh`, they live at `../gadway-yt-profiles/` next to the installed skills. Use whichever path exists.
 
-If the channel is not named, ask which one, or infer it from the topic and say which profile you picked. Nothing auto-publishes, no number or claim is ever invented, and reporting stays concise and results-first.
+- Absurdly Real TV: `absurdly-real-tv.md`
+- GeoStory: `geostory.md`
+- Then They Meet: `then-they-meet.md`
+- The Case File: `the-case-file.md`
+- The Bible Story TV: `the-bible-story-tv.md`
+- Always also apply: `cross-channel.md`
+
+If the channel is not named, ask which one, or infer it from the topic and say which profile you picked. Nothing auto-publishes, no number or claim is ever invented, the truth gate in `/yt-truth` must pass before render or upload, and reporting stays concise and results-first.
 
 
 A plan that does not fit the week is a list of regrets. Ask two questions before writing anything:
@@ -52,6 +55,10 @@ recognises, and the empty days are what make the filled ones survive a bad week.
 A table: day, format, working title, the one sentence it promises, and what already exists for it.
 Then the honest line at the bottom - how many hours this costs, and what to drop first if the week
 goes wrong.
+
+## Gadway data log and caps
+
+Plan from the data log (`templates/data-log.csv`) and the profile caps: Absurdly Real TV and GeoStory daily 19:00 Berlin, Then They Meet long-form, The Case File 1 per week, The Bible Story TV 1 long video per week with owner-cut seasonal shorts. After 10 videos per channel, the plan must state the median multiple trend and the keep, change or kill decision. Never invent performance numbers to fill the table.
 
 ## The gate
 
